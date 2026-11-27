@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دليل أسعار المنتجات</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --danger: #dc2626;
+      --danger-hover: #b91c1c;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --price-bg: #ecfdf5;
+      --price-text: #047857;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding: 24px 16px 60px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.6rem;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    button, .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { background: #f9fafb; }
+
+    .btn-danger {
+      background: #fef2f2;
+      color: var(--danger);
+      padding: 7px 12px;
+      font-size: 0.85rem;
+    }
+    .btn-danger:hover { background: #fee2e2; }
+
+    .btn-edit {
+      background: #eff6ff;
+      color: var(--primary);
+      padding: 7px 12px;
+      font-size: 0.85rem;
+    }
+    .btn-edit:hover { background: #dbeafe; }
+
+    .form-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="search"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+
+    input:focus {
+      outline: 2px solid rgba(29, 78, 216, 0.25);
+      border-color: var(--primary);
+    }
+
+    .preview-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 12px 0 16px;
+    }
+
+    .preview-thumb {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #f9fafb;
+    }
+
+    .preview-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .remove-img-btn {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(17, 24, 39, 0.78);
+      color: #fff;
+      font-size: 12px;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-bar {
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .count-badge {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+
+    .gallery-box {
+      position: relative;
+      height: 210px;
+      background: #f3f4f6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .gallery-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .no-img {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .img-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(17, 24, 39, 0.65);
+      color: #fff;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .img-nav.prev { right: 8px; }
+    .img-nav.next { left: 8px; }
+
+    .img-counter {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      background: rgba(17, 24, 39, 0.72);
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .product-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .price-box {
+      background: var(--price-bg);
+      color: var(--price-text);
+      border: 1px solid #a7f3d0;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-actions {
+      margin-top: auto;
+      display: flex;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 16px;
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📦 دليل أسعار المنتجات</h1>
+      <div class="toolbar">
+        <button type="button" class="btn-secondary" onclick="exportData()">⬇️ تصدير نسخة</button>
+        <label class="btn btn-secondary" style="margin:0;">
+          ⬆️ استيراد نسخة
+          <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importData(event)" />
+        </label>
+      </div>
+    </header>
+
+    <section class="form-card">
+      <h2 id="formTitle" style="margin-top:0; font-size:1.15rem;">إضافة منتج جديد</h2>
+      <form id="productForm">
+        <input type="hidden" id="editId" />
+        <div class="form-grid">
+          <div>
+            <label for="productName">اسم المنتج (اختياري)</label>
+            <input type="text" id="productName" placeholder="مثال: سماعة بلوتوث موديل X" />
+          </div>
+          <div>
+            <label for="productPrice">السعر *</label>
+            <input type="text" id="productPrice" required placeholder="مثال: 120 ₪ أو 35 $" />
+          </div>
+          <div>
+            <label for="productImages">صورة أو مجموعة صور</label>
+            <input type="file" id="productImages" accept="image/*" multiple onchange="handleFilesSelected(event)" />
+          </div>
+        </div>
+
+        <div id="previewStrip" class="preview-strip"></div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="submit" class="btn-primary" id="submitBtn">حفظ المنتج</button>
+          <button type="button" class="btn-secondary" id="cancelEditBtn" style="display:none;" onclick="resetForm()">إلغاء التعديل</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="search-bar">
+      <div class="search-box">
+        <input type="search" id="searchInput" placeholder="ابحث باسم المنتج أو السعر..." oninput="renderProducts()" />
+      </div>
+      <div class="count-badge" id="productsCount">0 منتج</div>
+    </div>
+
+    <div id="productsContainer" class="products-grid"></div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "my_products_catalog_v1";
+    let products = loadProducts();
+    let draftImages = [];
+    let slideIndexes = {};
+
+    function loadProducts() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveProducts() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+      } catch (e) {
+        alert("تنبيه: مساحة التخزين المحلية في المتصفح ممتلئة بسبب كثرة الصور عالية الدقة. يُنصح بتصدير نسخة احتياطية أو تقليل حجم الصور.");
+      }
+    }
+
+    function compressImage(file, maxWidth = 900, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleFilesSelected(event) {
+      const files = Array.from(event.target.files || []);
+      for (const file of files) {
+        if (!file.type.startsWith("image/")) continue;
+        const compressed = await compressImage(file);
+        draftImages.push(compressed);
+      }
+      event.target.value = "";
+      renderDraftPreview();
+    }
+
+    function removeDraftImage(index) {
+      draftImages.splice(index, 1);
+      renderDraftPreview();
+    }
+
+    function renderDraftPreview() {
+      const strip = document.getElementById("previewStrip");
+      strip.innerHTML = draftImages
+        .map(
+          (src, idx) => `
+          <div class="preview-thumb">
+            <img src="${src}" alt="صورة ${idx + 1}" />
+            <button type="button" class="remove-img-btn" onclick="removeDraftImage(${idx})" title="حذف الصورة">×</button>
+          </div>`
+        )
+        .join("");
+    }
+
+    document.getElementById("productForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const editId = document.getElementById("editId").value;
+      const name = document.getElementById("productName").value.trim();
+      const price = document.getElementById("productPrice").value.trim();
+
+      if (!price) return;
+
+      if (editId) {
+        products = products.map((p) =>
+          p.id === editId ? { ...p, name, price, images: [...draftImages] } : p
+        );
+      } else {
+        const newProduct = {
+          id: Date.now().toString(),
+          name,
+          price,
+          images: [...draftImages],
+        };
+        products.unshift(newProduct);
+      }
+
+      saveProducts();
+      resetForm();
+      renderProducts();
+    });
+
+    function startEdit(id) {
+      const item = products.find((p) => p.id === id);
+      if (!item) return;
+
+      document.getElementById("editId").value = item.id;
+      document.getElementById("productName").value = item.name || "";
+      document.getElementById("productPrice").value = item.price || "";
+      draftImages = [...(item.images || [])];
+      renderDraftPreview();
+
+      document.getElementById("formTitle").textContent = "تعديل بيانات المنتج";
+      document.getElementById("submitBtn").textContent = "تحديث المنتج";
+      document.getElementById("cancelEditBtn").style.display = "inline-block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function deleteProduct(id) {
+      if (!confirm("هل أنت متأكد من حذف هذا المنتج؟")) return;
+      products = products.filter((p) => p.id !== id);
+      delete slideIndexes[id];
+      saveProducts();
+      renderProducts();
+    }
+
+    function resetForm() {
+      document.getElementById("productForm").reset();
+      document.getElementById("editId").value = "";
+      draftImages = [];
+      renderDraftPreview();
+      document.getElementById("formTitle").textContent = "إضافة منتج جديد";
+      document.getElementById("submitBtn").textContent = "حفظ المنتج";
+      document.getElementById("cancelEditBtn").style.display = "none";
+    }
+
+    function changeSlide(productId, delta, total) {
+      const current = slideIndexes[productId] || 0;
+      slideIndexes[productId] = (current + delta + total) % total;
+      renderProducts();
+    }
+
+    function escapeHtml(str) {
+      return (str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderProducts() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const filtered = products.filter((p) => {
+        const nameMatch = (p.name || "").toLowerCase().includes(query);
+        const priceMatch = (p.price || "").toLowerCase().includes(query);
+        return !query || nameMatch || priceMatch;
+      });
+
+      document.getElementById("productsCount").textContent = `${filtered.length} منتج`;
+      const container = document.getElementById("productsContainer");
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">لا توجد منتجات معروضة حالياً. أضف منتجك الأول من الأعلى.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map((p) => {
+          const imgs = p.images || [];
+          const idx = slideIndexes[p.id] || 0;
+          const activeImg = imgs[idx];
+
+          const galleryHtml =
+            imgs.length > 0
+              ? `
+                <div class="gallery-box">
+                  <img src="${activeImg}" alt="${escapeHtml(p.name || "صورة المنتج")}" />
+                  ${
+                    imgs.length > 1
+                      ? `
+                        <button type="button" class="img-nav prev" onclick="changeSlide('${p.id}', -1, ${imgs.length})">›</button>
+                        <button type="button" class="img-nav next" onclick="changeSlide('${p.id}', 1, ${imgs.length})">‹</button>
+                        <span class="img-counter">${idx + 1} / ${imgs.length}</span>
+                      `
+                      : ""
+                  }
+                </div>`
+              : `<div class="gallery-box"><span class="no-img">بدون صور</span></div>`;
+
+          return `
+            <article class="product-card">
+              ${galleryHtml}
+              <div class="card-body">
+                <h3 class="product-title">${escapeHtml(p.name || "منتج بدون اسم")}</h3>
+                <div class="price-box">
+                  <span>السعر:</span>
+                  <span>${escapeHtml(p.price)}</span>
+                </div>
+                <div class="card-actions">
+                  <button type="button" class="btn-edit" onclick="startEdit('${p.id}')">تعديل</button>
+                  <button type="button" class="btn-danger" onclick="deleteProduct('${p.id}')">حذف</button>
+                </div>
+              </div>
+            </article>`;
+        })
+        .join("");
+    }
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify(products, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `products-prices-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importData(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const imported = JSON.parse(ev.target.result);
+          if (!Array.isArray(imported)) throw new Error();
+          products = imported;
+          saveProducts();
+          renderProducts();
+          alert("تم استيراد المنتجات بنجاح.");
+        } catch {
+          alert("تعذر قراءة الملف. تأكد أنه ملف نسخة احتياطية صالح.");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    renderProducts();
+  </script>
+</body>
+</html>
